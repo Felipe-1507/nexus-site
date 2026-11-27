@@ -462,42 +462,71 @@
         </div>
       </div>
 
-      <!-- Etapa 3: imagens reais (AVIF/WebP com tamanho fixo para não deslocar o layout) -->
       <ul class="rail" tabindex="0" aria-label="Capturas de tela, role para os lados" data-rail-list>
         <li>
           <figure>
-            <div class="shot-placeholder" role="img" aria-label="Captura em breve: chat com o Claude"><span class="mono">Chat</span></div>
-            <figcaption><strong>Chat.</strong> O Claude pede aprovação antes de um comando e mostra os arquivos que alterou.</figcaption>
+            <a class="shot" href="assets/img/capturas/chat-1600.webp" aria-label="Chat: abrir a captura em tamanho real">
+              <img src="assets/img/capturas/chat-800.webp"
+                   srcset="assets/img/capturas/chat-800.webp 800w, assets/img/capturas/chat-1600.webp 1600w"
+                   sizes="(max-width: 900px) 82vw, 46rem" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Janela do Nexus: no centro, o Claude pede permissão para editar o arquivo receitas.js do projeto site-receitas, com os botões Negar e Permitir; à direita, a galáxia de notas do Workspace Estudos.">
+            </a>
+            <figcaption><strong>Chat.</strong> O Claude pede aprovação antes de editar um arquivo do projeto, com a galáxia de notas ao lado.</figcaption>
           </figure>
         </li>
         <li>
           <figure>
-            <div class="shot-placeholder" role="img" aria-label="Captura em breve: galáxia no estilo Eclipse"><span class="mono">Galáxia</span></div>
-            <figcaption><strong>Galáxia.</strong> Estilo Eclipse na qualidade Ultra, com uma nave do Claude a caminho de um planeta.</figcaption>
+            <a class="shot" href="assets/img/capturas/galaxia-1600.webp" aria-label="Galáxia: abrir a captura em tamanho real">
+              <img src="assets/img/capturas/galaxia-800.webp"
+                   srcset="assets/img/capturas/galaxia-800.webp 800w, assets/img/capturas/galaxia-1600.webp 1600w"
+                   sizes="(max-width: 900px) 82vw, 46rem" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Galáxia de notas em tela cheia no estilo Eclipse: um buraco negro no centro e sistemas coloridos chamados Programação, Projetos, Leituras, Idiomas e Rotina, ligados por rotas de luz.">
+            </a>
+            <figcaption><strong>Galáxia.</strong> Estilo Eclipse na qualidade Ultra: sistemas por pasta, rotas de luz e naves de passagem.</figcaption>
           </figure>
         </li>
         <li>
           <figure>
-            <div class="shot-placeholder" role="img" aria-label="Captura em breve: editor de notas"><span class="mono">Notas</span></div>
-            <figcaption><strong>Notas.</strong> Editor ao vivo com <code>[[links]]</code> e a lista de onde a nota é mencionada.</figcaption>
+            <a class="shot" href="assets/img/capturas/notas-1600.webp" aria-label="Notas: abrir a captura em tamanho real">
+              <img src="assets/img/capturas/notas-800.webp"
+                   srcset="assets/img/capturas/notas-800.webp 800w, assets/img/capturas/notas-1600.webp 1600w"
+                   sizes="(max-width: 900px) 82vw, 46rem" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Conversa concluída no centro e, à direita, a nota Publicar uma versão, com links para Testes com Vitest e Histórico de versões e a lista Mencionada em.">
+            </a>
+            <figcaption><strong>Notas.</strong> A nota abre ao lado da conversa, com <code>[[links]]</code> e a lista de onde ela é mencionada.</figcaption>
           </figure>
         </li>
         <li>
           <figure>
-            <div class="shot-placeholder" role="img" aria-label="Captura em breve: painel de código"><span class="mono">Código</span></div>
-            <figcaption><strong>Código.</strong> Árvore do projeto e o diff do que mudou na última resposta.</figcaption>
+            <a class="shot" href="assets/img/capturas/codigo-1600.webp" aria-label="Código: abrir a captura em tamanho real">
+              <img src="assets/img/capturas/codigo-800.webp"
+                   srcset="assets/img/capturas/codigo-800.webp 800w, assets/img/capturas/codigo-1600.webp 1600w"
+                   sizes="(max-width: 900px) 82vw, 46rem" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Resposta do Claude com os cartões dos arquivos alterados e, à direita, o diff de receitas.js destacando a nova função tempoTotal.">
+            </a>
+            <figcaption><strong>Código.</strong> O cartão do arquivo alterado abre o diff do que o Claude mudou na resposta.</figcaption>
           </figure>
         </li>
         <li>
           <figure>
-            <div class="shot-placeholder" role="img" aria-label="Captura em breve: painel do Workspace"><span class="mono">Painel</span></div>
-            <figcaption><strong>Painel do Workspace.</strong> Notas por sistema, as mais conectadas e as conversas recentes.</figcaption>
+            <a class="shot" href="assets/img/capturas/painel-1600.webp" aria-label="Painel do Workspace: abrir a captura em tamanho real">
+              <img src="assets/img/capturas/painel-800.webp"
+                   srcset="assets/img/capturas/painel-800.webp 800w, assets/img/capturas/painel-1600.webp 1600w"
+                   sizes="(max-width: 900px) 82vw, 46rem" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Painel do Workspace sobre a galáxia: 26 notas, 47 rotas, 5 sistemas, gráfico de notas alteradas por dia, notas por sistema e as mais conectadas.">
+            </a>
+            <figcaption><strong>Painel do Workspace.</strong> Notas por sistema, as mais conectadas e o que mudou nos últimos dias.</figcaption>
           </figure>
         </li>
         <li>
           <figure>
-            <div class="shot-placeholder" role="img" aria-label="Captura em breve: Workspaces e projetos"><span class="mono">Workspaces</span></div>
-            <figcaption><strong>Workspaces.</strong> Cada um com as próprias instruções, projetos e permissões.</figcaption>
+            <a class="shot" href="assets/img/capturas/workspace-1600.webp" aria-label="Workspaces: abrir a captura em tamanho real">
+              <img src="assets/img/capturas/workspace-800.webp"
+                   srcset="assets/img/capturas/workspace-800.webp 800w, assets/img/capturas/workspace-1600.webp 1600w"
+                   sizes="(max-width: 900px) 82vw, 46rem" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Tela do Workspace Estudos com as instruções para o Claude, o modelo padrão e as permissões Auto, Perguntar e Somente leitura.">
+            </a>
+            <figcaption><strong>Workspaces.</strong> Cada um com as próprias instruções para o Claude, modelo padrão e permissões.</figcaption>
           </figure>
         </li>
       </ul>

@@ -419,11 +419,12 @@ main, .site-footer { position: relative; z-index: 1; }
 .rail:focus-visible { outline-offset: -2px; }
 .rail li { scroll-snap-align: start; }
 .rail figure { margin: 0; }
-.shot-placeholder {
-  aspect-ratio: 16 / 10; border-radius: 16px; border: 1px solid var(--border); display: grid; place-items: center;
-  background: radial-gradient(80% 80% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent), var(--surface);
-  color: var(--text-muted); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase;
+.shot {
+  display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--titlebar);
+  transition: border-color 200ms ease;
 }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+@media (hover: hover) and (pointer: fine) { .shot:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); } }
 .rail figcaption { margin-top: 0.9rem; color: var(--text-muted); font-size: 0.9375rem; max-width: 38rem; }
 .rail figcaption strong { color: var(--text); }
 
