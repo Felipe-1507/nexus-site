@@ -1,0 +1,15 @@
+{
+  "name": "nexus-lp",
+  "private": true,
+  "type": "module",
+  "description": "Site de apresentação do Nexus",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "colors": "node scripts/sync-palette.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "rolldown": "1.2.16",
+    "three": "0.187.0"
+  }
+}

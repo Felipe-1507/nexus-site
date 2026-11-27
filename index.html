@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nexus: segundo cérebro e chat com o Claude Code, numa janela só</title>
+  <meta name="description" content="O Nexus é um app para Windows que junta notas em Markdown (compatíveis com o Obsidian), o chat com o Claude Code e um painel de código, organizados por Workspaces e projetos. Tudo fica no seu computador.">
+  <!-- theme-color não aceita variável CSS: é o valor de --void (tokens.css) -->
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Nexus: segundo cérebro e chat com o Claude Code">
+  <meta property="og:description" content="Notas em Markdown, o chat com o Claude Code e um painel de código, organizados por Workspaces. Com uma galáxia 3D das suas notas.">
+  <link rel="canonical" href="https://felipe-1507.github.io/nexus-site/">
+  <meta property="og:url" content="https://felipe-1507.github.io/nexus-site/">
+  <meta property="og:image" content="https://felipe-1507.github.io/nexus-site/assets/img/og-nexus.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A galáxia de notas do Nexus, com sistemas coloridos ao redor de um buraco negro">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/img/galaxia-retrato.webp" type="image/webp" media="(orientation: portrait)">
+  <link rel="preload" as="image" href="assets/img/galaxia-1280.webp" type="image/webp" media="(orientation: landscape) and (max-width: 1280px)">
+  <link rel="preload" as="image" href="assets/img/galaxia-1920.webp" type="image/webp" media="(orientation: landscape) and (min-width: 1281px)">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Fundo fixo: a galáxia. Aparece na abertura e na seção "Galáxia"; as outras seções a cobrem. -->
+  <div class="sky" aria-hidden="true">
+    <canvas class="sky-canvas"></canvas>
+  </div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#topo" aria-label="Nexus, início da página">
+      <img src="assets/img/favicon.svg" alt="" width="24" height="24">
+      <span>Nexus</span>
+    </a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#o-que-e"><span class="idx">01</span>O que é</a></li>
+        <li><a href="#recursos"><span class="idx">02</span>Recursos</a></li>
+        <li><a href="#galaxia"><span class="idx">03</span>Galáxia</a></li>
+        <li><a href="#segundo-cerebro"><span class="idx">04</span>Segundo cérebro</a></li>
+        <li><a href="#capturas"><span class="idx">05</span>Capturas</a></li>
+      </ul>
+    </nav>
+    <a class="button button-small" href="#baixar">Baixar</a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ABERTURA ----------------------------------------------------------- -->
+    <section class="hero" id="topo" aria-labelledby="hero-titulo" data-sky>
+      <div class="hero-content">
+        <p class="hero-meta mono"><span>App de mesa para Windows</span><span>Notas · Claude Code · Código</span></p>
+        <h1 id="hero-titulo" class="display">
+          <span class="line"><span>Seu segundo cérebro,</span></span>
+          <span class="line"><span>com o Claude</span></span>
+          <span class="line"><span>trabalhando <em>dentro</em> dele.</span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="lead hero-lead">
+            O Nexus junta notas em Markdown (compatíveis com o Obsidian), o chat com o Claude Code e um painel de
+            código, organizados por Workspaces e projetos. E mostra tudo o que você sabe como uma galáxia.
+          </p>
+          <div class="hero-cta">
+            <div class="actions">
+              <a class="button" href="https://github.com/Felipe-1507/nexus/releases/latest">Baixar para Windows</a>
+              <a class="button button-ghost" href="https://github.com/Felipe-1507/nexus">Ver no GitHub</a>
+            </div>
+            <p class="fine-print">Windows 10 e 11 · Precisa de uma conta do Claude (Pro, Max ou equivalente)</p>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue mono" href="#o-que-e">Role para entrar <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- 01 O QUE É -------------------------------------------------------- -->
+    <section class="section solid" id="o-que-e" aria-labelledby="o-que-e-titulo">
+      <div class="wrap">
+        <p class="label mono"><span>01</span>O que é</p>
+        <h2 id="o-que-e-titulo" class="statement">
+          Você anota no Obsidian, conversa com o Claude no terminal e abre o código no editor.
+          <span class="dim">No Nexus, as três coisas ficam lado a lado e falam entre si.</span>
+        </h2>
+
+        <!-- Esquema da janela do app: onde fica cada parte -->
+        <figure class="window" aria-labelledby="janela-legenda">
+          <div class="window-bar" aria-hidden="true">
+            <span class="window-title"><img src="assets/img/favicon.svg" alt="" width="14" height="14"> Nexus</span>
+            <span class="window-ctrls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="window-body" aria-hidden="true">
+            <div class="pane pane-side">
+              <p class="pane-label mono">Workspaces</p>
+              <ul class="ws">
+                <li class="is-on"><b style="--c: var(--galaxy-2)"></b>Estudos</li>
+                <li><b style="--c: var(--galaxy-5)"></b>Pessoal</li>
+                <li><b style="--c: var(--galaxy-3)"></b>Clientes</li>
+              </ul>
+              <p class="pane-label mono">Projetos</p>
+              <ul class="ws ws-sub"><li>site-portfolio</li><li>app-receitas</li></ul>
+            </div>
+            <div class="pane pane-chat">
+              <span class="tag tag-2 mono">2</span>
+              <div class="bubble bubble-me"><i style="width: 62%"></i></div>
+              <div class="bubble"><i style="width: 88%"></i><i style="width: 74%"></i><i style="width: 40%"></i></div>
+              <div class="mini-perm">
+                <span class="mono">npm run build</span>
+                <span class="mini-btns"><span>Negar</span><span class="on">Permitir</span></span>
+              </div>
+              <div class="composer"><i style="width: 30%"></i></div>
+            </div>
+            <div class="pane pane-right">
+              <span class="tag tag-1 mono">1</span>
+              <span class="tag tag-3 mono">3</span>
+              <div class="tabs mono"><span class="on">Nota</span><span>Código</span><span>Galáxia</span></div>
+              <div class="md">
+                <i class="h" style="width: 55%"></i><i style="width: 92%"></i><i style="width: 80%"></i>
+                <i class="link" style="width: 34%"></i><i style="width: 70%"></i>
+              </div>
+            </div>
+          </div>
+          <figcaption id="janela-legenda" class="visually-hidden">
+            Esquema da janela do Nexus: Workspaces e projetos à esquerda, o chat no centro e, à direita, a nota, o
+            código ou a galáxia.
+          </figcaption>
+        </figure>
+
+        <ol class="pillars">
+          <li>
+            <h3><span class="num mono">1</span>Segundo cérebro</h3>
+            <p>
+              Notas em Markdown, com editor ao vivo, <code>[[links]]</code>, <code>#tags</code> e comandos com
+              <kbd>/</kbd>. A mesma pasta abre no Obsidian, sem nada preso ao Nexus.
+            </p>
+          </li>
+          <li>
+            <h3><span class="num mono">2</span>Chat com o Claude Code</h3>
+            <p>
+              Conversas por Workspace e projeto, com anexos de imagem e PDF, fila de mensagens, escolha do modelo e
+              controle do que o Claude pode fazer.
+            </p>
+          </li>
+          <li>
+            <h3><span class="num mono">3</span>Painel de código</h3>
+            <p>
+              Árvore de pastas do projeto, visualizador, edição rápida e o diff de tudo o que o Claude alterou em cada
+              resposta.
+            </p>
+          </li>
+        </ol>
+
+        <p class="callout">
+          <strong>Tudo fica no seu computador.</strong> Nada do que você escreve passa por servidores do Nexus: o app só
+          conversa com o Claude Code instalado na sua máquina, com a sua própria conta.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 RECURSOS ------------------------------------------------------- -->
+    <section class="section solid" id="recursos" aria-labelledby="recursos-titulo">
+      <div class="wrap">
+        <p class="label mono"><span>02</span>Recursos</p>
+        <h2 id="recursos-titulo" class="title">Feito para trabalhar o dia inteiro ao lado do Claude.</h2>
+
+        <ul class="bento">
+          <li class="card card-ws">
+            <div class="card-art" aria-hidden="true">
+              <div class="ws-switch">
+                <span class="is-on"><b style="--c: var(--galaxy-2)"></b>Estudos</span>
+                <span><b style="--c: var(--galaxy-5)"></b>Pessoal</span>
+                <span><b style="--c: var(--galaxy-3)"></b>Clientes</span>
+              </div>
+              <div class="ws-detail mono">
+                <span>Instruções</span><span>Conhecimentos</span><span>Projetos</span><span>Conversas</span><span>Permissões</span>
+              </div>
+            </div>
+            <h3>Workspaces e projetos</h3>
+            <p>
+              Cada Workspace tem as próprias instruções, notas, projetos, conversas e permissões. Separe trabalho,
+              estudos e projetos pessoais: ao trocar de Workspace, o Claude troca de contexto de verdade, não só de tela.
+            </p>
+          </li>
+
+          <li class="card card-perm">
+            <div class="card-art" aria-hidden="true">
+              <div class="perm">
+                <p class="perm-head">O Claude quer executar um comando</p>
+                <p class="perm-cmd mono">npm run build &amp;&amp; npm test</p>
+                <div class="perm-btns"><span>Negar</span><span class="on">Permitir</span></div>
+              </div>
+              <div class="seg-mini mono"><span class="on">Auto</span><span>Perguntar</span><span>Somente leitura</span></div>
+            </div>
+            <h3>Você aprova o que importa</h3>
+            <p>
+              Escolha por Workspace entre Auto, Perguntar e Somente leitura. Ações de rotina seguem sozinhas; comandos
+              arriscados e qualquer coisa fora das pastas do Workspace sempre pedem a sua aprovação. Se a resposta mexeu
+              em arquivos, dá para desfazer a última alteração.
+            </p>
+          </li>
+
+          <li class="card card-toast">
+            <div class="card-art" aria-hidden="true">
+              <div class="toast">
+                <img src="assets/img/favicon.svg" alt="" width="20" height="20">
+                <div><p class="toast-title">Resposta pronta</p><p class="toast-body">Revisar o capítulo 3 do TCC</p></div>
+              </div>
+            </div>
+            <h3>Avisa quando a resposta fica pronta</h3>
+            <p>
+              Peça uma tarefa longa e vá fazer outra coisa. Quando o Claude terminar, o Windows mostra um aviso; um clique
+              e você volta direto para a conversa.
+            </p>
+          </li>
+
+          <li class="card card-tokens">
+            <div class="card-art" aria-hidden="true">
+              <div class="index mono">
+                <p><span>Rotina de estudos</span> Leia ao planejar a semana…</p>
+                <p class="on"><span>Publicar uma versão</span> Leia antes de publicar…</p>
+                <p><span>Ideias de projeto</span> Lista solta, sem ordem…</p>
+              </div>
+            </div>
+            <h3>Notas que economizam tokens</h3>
+            <p>
+              O Claude não recebe o seu cofre inteiro. Ele vê um índice curto, com o título e o resumo de cada nota, e
+              abre só a que precisa. Contexto certo, conversa mais barata.
+            </p>
+          </li>
+
+          <li class="card card-context">
+            <div class="card-art" aria-hidden="true">
+              <div class="meter"><span class="meter-fill"></span></div>
+              <div class="meter-row mono"><span>Contexto da conversa</span><span class="pill">Continuar em nova conversa</span></div>
+            </div>
+            <h3>Contexto sob controle</h3>
+            <p>
+              Uma barra mostra quanto cada conversa já pesa. Quando ela fica grande demais, o Nexus ajuda a continuar
+              numa conversa nova sem perder o fio.
+            </p>
+          </li>
+
+          <li class="card card-update">
+            <div class="card-art" aria-hidden="true">
+              <div class="update">
+                <span class="dot"></span><span>Versão nova disponível</span><span class="pill on">Instalar e reabrir</span>
+              </div>
+            </div>
+            <h3>Atualização com um clique</h3>
+            <p>
+              Aponte o Nexus para a pasta ou o endereço onde as versões são publicadas. Ao abrir, ele confere se há
+              novidade e, com a sua confirmação, verifica o instalador, instala em segundo plano e reabre atualizado.
+            </p>
+          </li>
+        </ul>
+
+        <div class="more">
+          <h3 class="mono">E também</h3>
+          <ul>
+            <li>Busca nas conversas com <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></li>
+            <li>Servidores MCP e plugins do Claude Code</li>
+            <li>Instruções globais e por Workspace</li>
+            <li>Tela de boas-vindas com o que mudou desde a última visita</li>
+            <li>Painel do Workspace com notas recentes e mais conectadas</li>
+            <li>Backup dos seus dados</li>
+            <li>Cores e variações do tema escuro</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 GALÁXIA (a câmera do fundo acompanha a leitura) ------------------ -->
+    <section class="section galaxy" id="galaxia" aria-labelledby="galaxia-titulo" data-sky>
+      <div class="galaxy-scrim" aria-hidden="true"></div>
+      <div class="wrap galaxy-intro" data-focus="overview">
+        <p class="label mono"><span>03</span>A Galáxia</p>
+        <h2 id="galaxia-titulo" class="display display-2">Tudo o que você sabe, em órbita.</h2>
+        <p class="lead">
+          Cada Workspace vira uma galáxia em 3D. Ela é desenhada a partir das suas notas e muda ao vivo enquanto você, ou
+          o Claude, escreve. Nenhum efeito chama a IA nem gasta tokens.
+        </p>
+        <p class="fine-print">O fundo desta página é uma galáxia de verdade, desenhada agora no seu navegador. Role e acompanhe.</p>
+      </div>
+
+      <ol class="story wrap">
+        <li class="story-step" data-focus="systems">
+          <div class="step-card">
+            <p class="mono step-n">01 / 06 · Pasta → Sistema solar</p>
+            <h3>Cada pasta vira um sistema solar.</h3>
+            <p>As pastas de primeiro nível do cofre viram sistemas, cada um com um sol na sua cor. As notas da pasta orbitam em volta dele.</p>
+          </div>
+        </li>
+        <li class="story-step" data-focus="planets">
+          <div class="step-card">
+            <p class="mono step-n">02 / 06 · Nota → Planeta</p>
+            <h3>Cada nota é um planeta, com personalidade.</h3>
+            <p>
+              Quanto mais conectada, maior. A aparência vem do conteúdo: muito código vira planeta metálico, texto longo
+              vira gigante gasoso, nota curta é rochosa e as muito ligadas ganham anéis. Quer outro visual? Troque à mão.
+            </p>
+          </div>
+        </li>
+        <li class="story-step" data-focus="routes">
+          <div class="step-card">
+            <p class="mono step-n">03 / 06 · <code>[[link]]</code> → Rota de luz</p>
+            <h3>Links viram rotas de luz.</h3>
+            <p>
+              A luz corre no sentido do link, e as conexões importantes brilham mais. Entre um sistema e outro passam
+              cometas; notas mexidas na última semana brilham, e o brilho apaga até os 30 dias.
+            </p>
+          </div>
+        </li>
+        <li class="story-step" data-focus="moons">
+          <div class="step-card">
+            <p class="mono step-n">04 / 06 · Anexo → Lua</p>
+            <h3>Anexos orbitam como luas.</h3>
+            <p>Imagens, PDFs e outros arquivos incorporados na nota viram luas. Clique numa lua e o anexo abre.</p>
+          </div>
+        </li>
+        <li class="story-step" data-focus="ships">
+          <div class="step-card">
+            <p class="mono step-n">05 / 06 · Claude gravando → Nave</p>
+            <h3>Dá para ver o Claude trabalhando.</h3>
+            <p>
+              Quando o Claude grava uma nota, uma nave voa até o planeta, lança um feixe durante a alteração e deixa um
+              pulso ao terminar. Nas qualidades Alta e Ultra, quanto mais notas na fila, maior a nave: correio, cruzador ou
+              cargueiro.
+            </p>
+          </div>
+        </li>
+        <li class="story-step" data-focus="eclipse">
+          <div class="step-card">
+            <p class="mono step-n">06 / 06 · Centro → Eclipse</p>
+            <h3>No centro, um buraco negro.</h3>
+            <p>
+              No estilo Eclipse, o centro da galáxia é um buraco negro. Nas qualidades Alta e Ultra, o disco de acreção e a
+              lente gravitacional são calculados raio a raio na placa de vídeo, e a luz se curva ao redor da sombra
+              enquanto você gira a câmera.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="wrap modes" data-focus="overview">
+        <h3 class="title-sm">Cinco modos, do notebook à placa de vídeo dedicada.</h3>
+        <p class="modes-hint">Os mesmos modos do app. Experimente: o fundo desta página muda junto.</p>
+
+        <div class="seg" role="radiogroup" aria-label="Modo da galáxia" data-seg>
+          <div class="seg-track">
+            <button type="button" role="radio" aria-checked="false" data-mode="leve">Leve</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="original">Original</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="alta">Alta</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="ultra">Ultra</button>
+            <button type="button" role="radio" aria-checked="true" data-mode="auto">Automático</button>
+          </div>
+          <div class="seg-track seg-active" aria-hidden="true">
+            <span>Leve</span><span>Original</span><span>Alta</span><span>Ultra</span><span>Automático</span>
+          </div>
+        </div>
+
+        <div class="mode-desc" aria-live="polite">
+          <p data-desc="leve" hidden>O padrão para o dia a dia. Menos partículas, 30 quadros por segundo e pausa quando a janela perde o foco.</p>
+          <p data-desc="original" hidden>A experiência visual completa, sem pós-processamento.</p>
+          <p data-desc="alta" hidden>Brilho cinematográfico, cor de cinema, vinheta, planetas com relevo, naves em 3D e o buraco negro completo.</p>
+          <p data-desc="ultra" hidden>Mais estrelas, mais poeira e resolução maior. Feita para placa de vídeo dedicada.</p>
+          <p data-desc="auto">Começa alto e desce um nível sozinho quando o computador não acompanha.</p>
+          <p class="mode-now mono" data-mode-now hidden></p>
+        </div>
+
+        <ul class="explore">
+          <li><strong>Busca visual.</strong> Procure por palavra ou <code>#tag</code> e veja as notas encontradas acenderem.</li>
+          <li><strong>Tour.</strong> Uma visita guiada pelos sistemas, do maior para o menor.</li>
+          <li><strong>Contemplar.</strong> Esconde os controles e deixa a galáxia girando.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 SEGUNDO CÉREBRO ------------------------------------------------ -->
+    <section class="section solid" id="segundo-cerebro" aria-labelledby="cerebro-titulo">
+      <div class="wrap">
+        <p class="label mono"><span>04</span>Segundo cérebro</p>
+        <h2 id="cerebro-titulo" class="title">O Claude lembra o que importa, sem reler tudo.</h2>
+        <p class="lead">
+          Conversas acabam; notas ficam. O Nexus guarda o conhecimento em arquivos Markdown comuns, e o Claude usa esses
+          arquivos como memória entre uma conversa e outra.
+        </p>
+
+        <ol class="steps">
+          <li>
+            <span class="num mono">01</span>
+            <h3>Você, ou o Claude, escreve</h3>
+            <p>As notas ficam na pasta Conhecimentos do Workspace. Escreva no Nexus, no Obsidian ou peça ao Claude que registre o que acabou de resolver.</p>
+          </li>
+          <li>
+            <span class="num mono">02</span>
+            <h3>O Nexus monta um índice curto</h3>
+            <p>Título e resumo de uma linha de cada nota, das mais recentes para as mais antigas. É só isso que entra na conversa.</p>
+          </li>
+          <li>
+            <span class="num mono">03</span>
+            <h3>O Claude abre só o que precisa</h3>
+            <p>Pelo índice, ele sabe qual nota ler para a tarefa. O resto continua no disco, sem gastar tokens.</p>
+          </li>
+          <li>
+            <span class="num mono">04</span>
+            <h3>E registra o que aprendeu</h3>
+            <p>Ao terminar, ele atualiza a nota certa em vez de criar uma duplicada, liga com <code>[[links]]</code> e avisa onde registrou.</p>
+          </li>
+        </ol>
+
+        <div class="flow">
+          <figure class="flow-card">
+            <figcaption class="mono">Publicar uma versão.md</figcaption>
+            <pre><code><span class="fm">---</span>
+<span class="fm">summary:</span> <mark>Leia antes de publicar uma versão nova do app.</mark>
+<span class="fm">tags:</span> [rotina, publicação]
+<span class="fm">---</span>
+<span class="h"># Publicar uma versão</span>
+
+1. Rodar os testes (veja <span class="wl">[[Checklist de testes]]</span>).
+2. Gerar o instalador.
+3. Anotar as mudanças em <span class="wl">[[Histórico de versões]]</span>.</code></pre>
+          </figure>
+          <div class="flow-arrow mono" aria-hidden="true">→</div>
+          <figure class="flow-card">
+            <figcaption class="mono">O que o Claude vê no índice</figcaption>
+            <pre><code><span class="dim">Ideias de projeto — Lista solta, sem ordem.</span>
+<mark>Publicar uma versão — Leia antes de publicar uma versão nova do app.</mark>
+<span class="dim">Rotina de estudos — Leia ao planejar a semana.</span>
+<span class="dim">Checklist de testes — O que conferir antes de…</span></code></pre>
+          </figure>
+        </div>
+
+        <p class="callout">
+          <strong>Compatível com o Obsidian.</strong> Frontmatter YAML, <code>[[wikilinks]]</code>, <code>#tags</code>,
+          aliases e pasta de anexos. Abra a mesma pasta nos dois apps e continue de onde parou.
+        </p>
+      </div>
+    </section>
+
+    <!-- 05 CAPTURAS ------------------------------------------------------- -->
+    <section class="section solid" id="capturas" aria-labelledby="capturas-titulo">
+      <div class="wrap">
+        <div class="rail-head">
+          <div>
+            <p class="label mono"><span>05</span>Capturas</p>
+            <h2 id="capturas-titulo" class="title">Veja por dentro.</h2>
+            <p class="lead">Capturas do app real, com um Workspace de exemplo e notas fictícias.</p>
+          </div>
+          <div class="rail-btns">
+            <button type="button" class="round" data-rail="-1" aria-label="Captura anterior">←</button>
+            <button type="button" class="round" data-rail="1" aria-label="Próxima captura">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 3: imagens reais (AVIF/WebP com tamanho fixo para não deslocar o layout) -->
+      <ul class="rail" tabindex="0" aria-label="Capturas de tela, role para os lados" data-rail-list>
+        <li>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Captura em breve: chat com o Claude"><span class="mono">Chat</span></div>
+            <figcaption><strong>Chat.</strong> O Claude pede aprovação antes de um comando e mostra os arquivos que alterou.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Captura em breve: galáxia no estilo Eclipse"><span class="mono">Galáxia</span></div>
+            <figcaption><strong>Galáxia.</strong> Estilo Eclipse na qualidade Ultra, com uma nave do Claude a caminho de um planeta.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Captura em breve: editor de notas"><span class="mono">Notas</span></div>
+            <figcaption><strong>Notas.</strong> Editor ao vivo com <code>[[links]]</code> e a lista de onde a nota é mencionada.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Captura em breve: painel de código"><span class="mono">Código</span></div>
+            <figcaption><strong>Código.</strong> Árvore do projeto e o diff do que mudou na última resposta.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Captura em breve: painel do Workspace"><span class="mono">Painel</span></div>
+            <figcaption><strong>Painel do Workspace.</strong> Notas por sistema, as mais conectadas e as conversas recentes.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="shot-placeholder" role="img" aria-label="Captura em breve: Workspaces e projetos"><span class="mono">Workspaces</span></div>
+            <figcaption><strong>Workspaces.</strong> Cada um com as próprias instruções, projetos e permissões.</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 06 BAIXAR --------------------------------------------------------- -->
+    <section class="section solid download" id="baixar" aria-labelledby="baixar-titulo">
+      <div class="wrap">
+        <div class="download-panel">
+          <p class="label mono"><span>06</span>Baixar</p>
+          <h2 id="baixar-titulo" class="display display-2">Comece a usar.</h2>
+          <p class="lead">
+            Baixe a versão base no GitHub e use como está, ou gere a sua própria versão: nome, cores e logo são
+            configuráveis na hora de compilar.
+          </p>
+          <div class="actions">
+            <a class="button button-large" href="https://github.com/Felipe-1507/nexus/releases/latest">Baixar o instalador</a>
+            <a class="button button-ghost button-large" href="https://github.com/Felipe-1507/nexus">Ver o repositório</a>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <div>
+            <h3 class="mono">Você vai precisar de</h3>
+            <ul>
+              <li>Windows 10 ou 11</li>
+              <li>Uma conta do Claude (plano Pro, Max ou equivalente)</li>
+              <li>Nada de administrador: o instalador roda na sua conta</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mono">Passo a passo</h3>
+            <ol>
+              <li>Abra o <code>Nexus-…-instalador.exe</code>.</li>
+              <li>
+                O instalador ainda não é assinado, então o Windows pode avisar que "protegeu o computador". Clique em
+                <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.
+              </li>
+              <li>Leia o aviso de privacidade e confirme.</li>
+              <li>Siga o passo "Conecte o Claude para conversar": o Nexus instala o Claude Code, se faltar, e abre o login no navegador.</li>
+              <li>Crie o seu primeiro Workspace e comece a conversar.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>
+        Desenvolvido por Felipe Ferreira ·
+        <a href="https://felipeferreira.dev">felipeferreira.dev</a> ·
+        <a href="https://github.com/Felipe-1507">GitHub</a>
+      </p>
+      <p class="fine-print">
+        O Nexus é um projeto independente, sem vínculo com a Anthropic nem com o Obsidian. Claude e Claude Code são
+        marcas da Anthropic.
+      </p>
+    </div>
+    <p class="wordmark" aria-hidden="true">Nexus</p>
+  </footer>
+</body>
+</html>

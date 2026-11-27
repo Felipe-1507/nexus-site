@@ -1,0 +1,28 @@
+/* Gerado por scripts/sync-palette.mjs a partir de src/shared/palette.ts do Nexus. Não edite à mão. */
+:root {
+  color-scheme: dark;
+  /* Tema escuro padrão do app */
+  --bg: #0b0b12;
+  --surface: #111119;
+  --surface-2: #1a1a26;
+  --titlebar: #0f0f17;
+  --border: #23232f;
+  --text: #ececf3;
+  --text-muted: #8d8da3;
+  --accent: #8b7dff;
+  --accent-soft: #8b7dff26;
+  --ok: #3ccf7c;
+  --danger: #ff6b6b;
+  /* Fundo preto da galáxia nas qualidades Alta e Ultra (variação "Preto") */
+  --void: #000000;
+  /* Cores dos sistemas solares (o núcleo usa a primeira) */
+  --galaxy-0: #ffe3a3;
+  --galaxy-1: #8b7dff;
+  --galaxy-2: #5cc8ff;
+  --galaxy-3: #ff7ac6;
+  --galaxy-4: #ffc25c;
+  --galaxy-5: #6ee7a8;
+  --galaxy-6: #ff8a65;
+  --galaxy-7: #7aa2ff;
+  --galaxy-8: #c792ea;
+}
