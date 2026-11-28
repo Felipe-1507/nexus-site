@@ -309,7 +309,10 @@ main, .site-footer { position: relative; z-index: 1; }
 @media (max-width: 640px) { .more { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------ 03 galáxia (fundo visível) */
-.galaxy { position: relative; padding-block: 0; }
+.galaxy { position: relative; padding-block: 0; overflow: clip; }
+/* O véu (.galaxy-scrim) é sticky com margem negativa: sem o corte acima, ele passava da seção e escurecia o começo
+   da seguinte. As seções sólidas também ficam por cima, para navegadores sem overflow: clip. */
+.galaxy + .solid { position: relative; z-index: 1; }
 .galaxy::before, .galaxy::after { content: ''; position: absolute; left: 0; right: 0; height: 30vh; pointer-events: none; z-index: 0; }
 .galaxy::before { top: 0; background: linear-gradient(var(--bg), transparent); }
 .galaxy::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }

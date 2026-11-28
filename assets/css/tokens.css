@@ -9,10 +9,10 @@
   --border: #23232f;
   --text: #ececf3;
   --text-muted: #8d8da3;
-  --accent: #8b7dff;
-  --accent-soft: #8b7dff26;
+  --accent: #ff4560;
+  --accent-soft: #ff456026;
   --ok: #3ccf7c;
-  --danger: #ff6b6b;
+  --danger: #ff8a4c;
   /* Fundo preto da galáxia nas qualidades Alta e Ultra (variação "Preto") */
   --void: #000000;
   /* Cores dos sistemas solares (o núcleo usa a primeira) */
