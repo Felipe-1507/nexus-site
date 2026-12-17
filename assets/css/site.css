@@ -255,7 +255,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .card p { color: var(--text-muted); font-size: 0.975rem; }
 .card-art {
   flex: 1; min-height: 10rem; margin: -0.25rem -0.25rem 0.75rem; padding: 1.25rem; border-radius: 14px;
-  display: grid; place-content: center; gap: 1rem;
+  display: grid; grid-template-columns: minmax(0, max-content); place-content: center; gap: 1rem;
   background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%), var(--titlebar);
   border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);
 }
@@ -263,17 +263,23 @@ main, .site-footer { position: relative; z-index: 1; }
 .card-perm { grid-column: span 2; grid-row: span 2; }
 .card-toast, .card-tokens { grid-column: span 2; }
 .card-context, .card-update { grid-column: span 3; }
+.card-window { grid-column: span 2; }
+.card-mobile { grid-column: span 4; flex-direction: row; gap: 1.5rem; }
+.card-mobile .card-art { margin: -0.25rem 0 -0.25rem -0.25rem; padding-bottom: 0; place-content: end center; overflow: hidden; }
+.card-text { flex: 1; align-self: end; display: grid; gap: 0.75rem; }
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 }
 @media (max-width: 1024px) {
-  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento .card { grid-column: span 1; grid-row: auto; }
-  .bento .card-ws { grid-column: span 2; }
+  .bento .card-ws, .bento .card-mobile { grid-column: span 2; }
 }
 @media (max-width: 640px) {
-  .bento { grid-template-columns: 1fr; }
-  .bento .card, .bento .card-ws { grid-column: auto; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento .card, .bento .card-ws, .bento .card-mobile { grid-column: auto; }
+  .card-mobile { flex-direction: column; gap: 0.75rem; }
+  .card-mobile .card-art { margin: -0.25rem -0.25rem 0.75rem; }
 }
 
 .ws-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
@@ -309,6 +315,19 @@ main, .site-footer { position: relative; z-index: 1; }
 @keyframes fill { from { transform: scaleX(0); } }
 .update { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center; font-size: 0.875rem; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+
+.day { width: 15rem; max-width: 100%; font-size: 0.6875rem; color: var(--text-muted); }
+.day-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.card .day-bar i { height: 28px; margin: 0; border-radius: 6px; border-left: 3px solid var(--accent); }
+.card .day-bar i:first-child { background: var(--accent-soft); }
+.day-row { display: flex; justify-content: space-between; margin-top: 0.5rem; }
+
+.phone { width: 15rem; max-width: 100%; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; border: 1px solid var(--border); border-bottom: 0; border-radius: 26px 26px 0 0; background: var(--bg); box-shadow: 0 -10px 50px -20px color-mix(in srgb, var(--accent) 50%, transparent); }
+.phone .phone-bar { text-align: center; font-size: 0.6875rem; }
+.phone .bubble { width: fit-content; max-width: 90%; margin: 0; font-size: 0.8125rem; color: var(--text); }
+.phone .bubble-me { justify-self: end; }
+.phone-tabs { display: flex; justify-content: space-between; gap: 0.4rem; padding-top: 0.6rem; border-top: 1px solid var(--border); font-size: 0.625rem; color: var(--text-muted); }
+.phone-tabs .on { color: var(--accent); }
 
 .more { margin-top: 3rem; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: baseline; }
 .more h3 { font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
@@ -382,9 +401,10 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .mode-desc { margin-top: 1.5rem; max-width: 34rem; min-height: 3.2em; color: color-mix(in srgb, var(--text) 80%, transparent); }
 .mode-now { margin-top: 0.5rem; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--text-muted); }
-.explore { list-style: none; padding: 0; margin: 4rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 60rem; }
+.explore { list-style: none; padding: 0; margin: 4rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; max-width: 72rem; }
 .explore li { border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); padding-top: 1rem; color: var(--text-muted); font-size: 0.9375rem; }
 .explore strong { color: var(--text); display: block; margin-bottom: 0.25rem; }
+@media (max-width: 1024px) { .explore { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .explore { grid-template-columns: 1fr; gap: 1.25rem; } }
 
 /* ------------------------------------------------------------------ 04 segundo cérebro */
@@ -438,6 +458,16 @@ main, .site-footer { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) { .shot:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); } }
 .rail figcaption { margin-top: 0.9rem; color: var(--text-muted); font-size: 0.9375rem; max-width: 38rem; }
 .rail figcaption strong { color: var(--text); }
+
+.phones { margin-top: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 6rem; }
+.phones .lead { margin-top: 1rem; }
+.phone-shots { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.phone-shots figure { margin: 0; }
+.phone-shots .shot { border-radius: clamp(18px, 2.4vw, 32px); }
+.phone-shots .shot img { display: block; aspect-ratio: 804 / 1748; }
+.phone-shots figcaption { margin-top: 0.9rem; color: var(--text-muted); font-size: 0.9375rem; }
+.phone-shots figcaption strong { color: var(--text); }
+@media (max-width: 860px) { .phone-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; } }
 
 /* ------------------------------------------------------------------ 06 baixar */
 .download-panel {

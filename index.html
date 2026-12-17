@@ -233,8 +233,8 @@
             </div>
             <h3>O Claude lê só a nota que precisa</h3>
             <p>
-              Ele não recebe o seu cofre inteiro: vê um índice curto, com o título e o resumo de cada nota, e abre só a
-              que importa para a tarefa. Menos tokens por conversa, e sobra limite no seu plano.
+              Ele não recebe o seu cofre inteiro: procura num índice curto, com o título e o resumo de cada nota, e abre
+              só a que importa para a tarefa. Menos tokens por conversa, e sobra limite no seu plano.
             </p>
           </li>
 
@@ -262,11 +262,49 @@
               novidade e, com a sua confirmação, verifica o instalador, instala em segundo plano e reabre atualizado.
             </p>
           </li>
+
+          <li class="card card-window">
+            <div class="card-art" aria-hidden="true">
+              <div class="day mono">
+                <div class="day-bar"><i></i><i></i><i></i></div>
+                <div class="day-row"><span>07:00</span><span>12:00</span><span>17:00</span><span>22:00</span></div>
+              </div>
+            </div>
+            <h3>O limite de 5 horas no seu horário</h3>
+            <p>
+              No plano do Claude, as 5 horas só começam a contar na primeira mensagem. Escolha um horário e o Nexus inicia
+              a contagem por você, com uma mensagem mínima, e de novo a cada reinício.
+            </p>
+          </li>
+
+          <li class="card card-mobile">
+            <div class="card-art" aria-hidden="true">
+              <div class="phone">
+                <p class="phone-bar mono">app-receitas</p>
+                <div class="bubble bubble-me">O build passou?</div>
+                <div class="bubble">Passou. Posso publicar?</div>
+                <div class="phone-tabs mono"><span>Início</span><span class="on">Conversas</span><span>Notas</span><span>Galáxia</span></div>
+              </div>
+            </div>
+            <div class="card-text">
+              <h3>O Claude do seu computador, no celular</h3>
+              <p>
+                Longe da mesa, abra o Nexus no navegador do celular: veja o que espera por você, continue as conversas de
+                cada projeto e consulte as notas e a galáxia. <a href="#celular">Ver as telas</a>
+              </p>
+              <p>
+                O acesso vem desligado, pede senha e só funciona pela sua rede do Tailscale, sem abrir nada na internet. O
+                computador precisa estar ligado, com o Nexus aberto.
+              </p>
+            </div>
+          </li>
         </ul>
 
         <div class="more">
           <h3 class="mono">E também</h3>
           <ul>
+            <li>Enviar agora: passe uma mensagem à frente da fila</li>
+            <li>Abre junto com o Windows, em segundo plano</li>
             <li>Busca nas conversas com <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></li>
             <li>Servidores MCP e plugins do Claude Code</li>
             <li>Instruções globais e por Workspace</li>
@@ -381,6 +419,7 @@
           <li><strong>Busca visual.</strong> Procure por palavra ou <code>#tag</code> e veja as notas encontradas acenderem.</li>
           <li><strong>Tour.</strong> Uma visita guiada pelos sistemas, do maior para o menor.</li>
           <li><strong>Contemplar.</strong> Esconde os controles e deixa a galáxia girando.</li>
+          <li><strong>Girar.</strong> Um giro contínuo que segue mesmo com zoom e arrasto.</li>
         </ul>
       </div>
     </section>
@@ -404,12 +443,12 @@
           <li>
             <span class="num mono">02</span>
             <h3>O Nexus monta um índice curto</h3>
-            <p>Título e resumo de uma linha de cada nota, das mais recentes para as mais antigas. É só isso que entra na conversa.</p>
+            <p>Título e resumo de uma linha de cada nota, das mais recentes para as mais antigas. Ele fica num arquivo à parte, sem pesar em toda conversa.</p>
           </li>
           <li>
             <span class="num mono">03</span>
             <h3>O Claude abre só o que precisa</h3>
-            <p>Pelo índice, ele sabe qual nota ler para a tarefa. O resto continua no disco, sem gastar tokens.</p>
+            <p>Ele procura no índice por palavra-chave e descobre qual nota ler para a tarefa. O resto continua no disco, sem gastar tokens.</p>
           </li>
           <li>
             <span class="num mono">04</span>
@@ -433,7 +472,7 @@
           </figure>
           <div class="flow-arrow mono" aria-hidden="true">→</div>
           <figure class="flow-card">
-            <figcaption class="mono">O que o Claude vê no índice</figcaption>
+            <figcaption class="mono">O que o Claude encontra no índice</figcaption>
             <pre><code><span class="dim">Ideias de projeto — Lista solta, sem ordem.</span>
 <mark>Publicar uma versão — Leia antes de publicar uma versão nova do app.</mark>
 <span class="dim">Rotina de estudos — Leia ao planejar a semana.</span>
@@ -455,7 +494,7 @@
           <div>
             <p class="label mono"><span>05</span>Capturas</p>
             <h2 id="capturas-titulo" class="title">Veja por dentro.</h2>
-            <p class="lead">Capturas do app real, com um Workspace de exemplo e notas fictícias.</p>
+            <p class="lead">Capturas do app real, com Workspaces de exemplo e notas e conversas fictícias.</p>
           </div>
           <div class="rail-btns">
             <button type="button" class="round" data-rail="-1" aria-label="Captura anterior">←</button>
@@ -532,6 +571,57 @@
           </figure>
         </li>
       </ul>
+
+      <div class="wrap phones" id="celular">
+        <h3 class="title-sm">E no celular.</h3>
+        <p class="lead">O Nexus do seu computador, aberto no navegador do telefone.</p>
+        <ul class="phone-shots">
+          <li>
+            <figure>
+              <a class="shot" href="assets/img/capturas/celular-inicio-804.webp" aria-label="Início no celular: abrir a captura em tamanho real">
+                <img src="assets/img/capturas/celular-inicio-402.webp"
+                     srcset="assets/img/capturas/celular-inicio-402.webp 402w, assets/img/capturas/celular-inicio-804.webp 804w"
+                     sizes="(max-width: 860px) 44vw, 17rem" width="804" height="1748" loading="lazy" decoding="async"
+                     alt="Tela Início no celular: saudação, quatro Workspaces em órbita do logotipo do Nexus, um cartão para cada um e a lista Continuar de onde parou.">
+              </a>
+              <figcaption><strong>Início.</strong> Os Workspaces em órbita, o que pede a sua atenção e as últimas conversas.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="shot" href="assets/img/capturas/celular-conversa-804.webp" aria-label="Conversa no celular: abrir a captura em tamanho real">
+                <img src="assets/img/capturas/celular-conversa-402.webp"
+                     srcset="assets/img/capturas/celular-conversa-402.webp 402w, assets/img/capturas/celular-conversa-804.webp 804w"
+                     sizes="(max-width: 860px) 44vw, 17rem" width="804" height="1748" loading="lazy" decoding="async"
+                     alt="Conversa no celular: o Claude informa que os testes passaram, lista o que mudou e publica depois da confirmação.">
+              </a>
+              <figcaption><strong>Conversa.</strong> A mesma conversa do computador, com anexos e aprovações.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="shot" href="assets/img/capturas/celular-notas-804.webp" aria-label="Notas no celular: abrir a captura em tamanho real">
+                <img src="assets/img/capturas/celular-notas-402.webp"
+                     srcset="assets/img/capturas/celular-notas-402.webp 402w, assets/img/capturas/celular-notas-804.webp 804w"
+                     sizes="(max-width: 860px) 44vw, 17rem" width="804" height="1748" loading="lazy" decoding="async"
+                     alt="Notas no celular, em pastas: Idiomas, Leituras, Programação, Projetos, aberta com cinco notas, e Rotina.">
+              </a>
+              <figcaption><strong>Notas.</strong> O segundo cérebro para consultar em qualquer lugar.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <a class="shot" href="assets/img/capturas/celular-galaxia-804.webp" aria-label="Galáxia no celular: abrir a captura em tamanho real">
+                <img src="assets/img/capturas/celular-galaxia-402.webp"
+                     srcset="assets/img/capturas/celular-galaxia-402.webp 402w, assets/img/capturas/celular-galaxia-804.webp 804w"
+                     sizes="(max-width: 860px) 44vw, 17rem" width="804" height="1748" loading="lazy" decoding="async"
+                     alt="Galáxia de notas no celular, com os sistemas Leituras, Idiomas, Programação, Rotina e Projetos ao redor de um sol azul.">
+              </a>
+              <figcaption><strong>Galáxia.</strong> A mesma galáxia do app, na palma da mão.</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- 06 BAIXAR --------------------------------------------------------- -->
